@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Maison Classic Wedding Cars</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --bordo:#4f1625;
+      --bordo-dark:#351019;
+      --gold:#d4b07a;
+      --gold-soft:#ead3af;
+      --bege:#f5ede4;
+      --white:#ffffff;
+      --dark:#1a1114;
+    }
+
+    body{
+      font-family:'Inter', sans-serif;
+      background:var(--bordo);
+      color:var(--white);
+      overflow-x:hidden;
+      line-height:1.6;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    section{
+      padding:110px 0;
+    }
+
+    /* HERO */
+
+    header{
+      min-height:100vh;
+      background:
+      linear-gradient(rgba(20,8,12,0.68), rgba(20,8,12,0.68)),
+      url('https://images.unsplash.com/photo-1517026575980-3e1e2dedeab4?auto=format&fit=crop&w=1600&q=80');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      position:relative;
+    }
+
+    header::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+      radial-gradient(circle at top right, rgba(212,176,122,0.18), transparent 30%);
+    }
+
+    .hero-content{
+      max-width:760px;
+      position:relative;
+      z-index:2;
+    }
+
+    .hero-tag{
+      display:inline-block;
+      padding:12px 22px;
+      border:1px solid rgba(255,255,255,0.12);
+      background:rgba(255,255,255,0.06);
+      backdrop-filter:blur(10px);
+      border-radius:50px;
+      color:#f4e8db;
+      margin-bottom:28px;
+      letter-spacing:1px;
+      font-size:0.9rem;
+    }
+
+    .hero-content h1{
+      font-family:'Cormorant Garamond', serif;
+      font-size:5.7rem;
+      line-height:0.95;
+      margin-bottom:28px;
+      color:var(--white);
+      font-weight:700;
+    }
+
+    .hero-content p{
+      font-size:1.15rem;
+      color:#efe1d5;
+      max-width:650px;
+      margin-bottom:40px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:18px 38px;
+      background:linear-gradient(135deg, var(--gold), #e5c594);
+      color:var(--bordo-dark);
+      text-decoration:none;
+      border-radius:14px;
+      font-weight:700;
+      transition:0.3s;
+      box-shadow:0 18px 35px rgba(0,0,0,0.25);
+    }
+
+    .btn:hover{
+      transform:translateY(-4px);
+      background:linear-gradient(135deg, #e5c594, #f2dbb3);
+    }
+
+    /* TITULOS */
+
+    .section-title{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .section-title h2{
+      font-family:'Cormorant Garamond', serif;
+      font-size:4rem;
+      color:var(--gold-soft);
+      margin-bottom:14px;
+    }
+
+    .section-title p{
+      color:#e5d5ca;
+      max-width:720px;
+      margin:auto;
+    }
+
+    /* BENEFICIOS */
+
+    .benefits-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+      gap:30px;
+    }
+
+    .benefit-card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      padding:42px;
+      border-radius:30px;
+      backdrop-filter:blur(12px);
+      transition:0.3s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .benefit-card:hover{
+      transform:translateY(-10px);
+      background:rgba(255,255,255,0.08);
+    }
+
+    .benefit-number{
+      font-size:3rem;
+      font-family:'Cormorant Garamond', serif;
+      color:var(--gold);
+      margin-bottom:18px;
+      font-weight:700;
+    }
+
+    .benefit-card h3{
+      margin-bottom:14px;
+      font-size:1.4rem;
+      color:var(--white);
+    }
+
+    .benefit-card p{
+      color:#eaded4;
+    }
+
+    /* FROTA */
+
+    .fleet{
+      background:var(--bordo-dark);
+    }
+
+    .cars-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));
+      gap:35px;
+    }
+
+    .car-card{
+      background:var(--bege);
+      border-radius:32px;
+      overflow:hidden;
+      box-shadow:0 20px 45px rgba(0,0,0,0.25);
+      transition:0.3s;
+    }
+
+    .car-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .car-card img{
+      width:100%;
+      height:260px;
+      object-fit:cover;
+    }
+
+    .car-content{
+      padding:36px;
+      color:var(--bordo-dark);
+    }
+
+    .car-content h3{
+      font-size:2.1rem;
+      margin-bottom:12px;
+      font-family:'Cormorant Garamond', serif;
+    }
+
+    .car-content p{
+      color:#5f4a43;
+      margin-bottom:24px;
+    }
+
+    .price{
+      font-size:2.4rem;
+      font-weight:700;
+      color:#b68d58;
+      margin-bottom:28px;
+    }
+
+    /* TESTIMONIAL */
+
+    .testimonial{
+      background:linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:36px;
+      padding:85px;
+      text-align:center;
+      backdrop-filter:blur(12px);
+    }
+
+    .testimonial p{
+      font-size:1.35rem;
+      line-height:1.9;
+      max-width:850px;
+      margin:auto;
+      margin-bottom:30px;
+      color:#f2e7dc;
+      font-style:italic;
+    }
+
+    .testimonial h4{
+      color:var(--gold-soft);
+      font-weight:600;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#220b12;
+      padding:35px 20px;
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,0.05);
+    }
+
+    footer p{
+      color:#d7c2b3;
+    }
+
+    /* RESPONSIVO */
+
+    @media(max-width:768px){
+
+      .hero-content h1{
+        font-size:3.7rem;
+      }
+
+      .hero-content p{
+        font-size:1rem;
+      }
+
+      .section-title h2{
+        font-size:2.9rem;
+      }
+
+      .testimonial{
+        padding:45px 25px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+
+  <header>
+
+    <div class="container">
+
+      <div class="hero-content">
+
+        <div class="hero-tag">
+          CASAMENTOS • ENSAIOS • EVENTOS EXCLUSIVOS
+        </div>
+
+        <h1>
+          O Toque Clássico Que Seu Casamento Merece
+        </h1>
+
+        <p>
+          Carros vintage elegantes e românticos para transformar sua chegada
+          em um momento sofisticado, cinematográfico e inesquecível.
+        </p>
+
+        <a href="#" class="btn">
+          Reservar Veículo
+        </a>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- BENEFICIOS -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>Elegância em Cada Detalhe</h2>
+
+        <p>
+          Experiências criadas para casamentos sofisticados, românticos e memoráveis.
+        </p>
+
+      </div>
+
+      <div class="benefits-grid">
+
+        <div class="benefit-card">
+
+          <div class="benefit-number">01</div>
+
+          <h3>Veículos Vintage</h3>
+
+          <p>
+            Clássicos cuidadosamente restaurados para criar uma estética refinada e luxuosa.
+          </p>
+
+        </div>
+
+        <div class="benefit-card">
+
+          <div class="benefit-number">02</div>
+
+          <h3>Chegada Cinematográfica</h3>
+
+          <p>
+            Impressione convidados e transforme a entrada dos noivos em um momento inesquecível.
+          </p>
+
+        </div>
+
+        <div class="benefit-card">
+
+          <div class="benefit-number">03</div>
+
+          <h3>Perfeito Para Fotos</h3>
+
+          <p>
+            Carros elegantes que elevam a estética das fotos e vídeos do casamento.
+          </p>
+
+        </div>
+
+        <div class="benefit-card">
+
+          <div class="benefit-number">04</div>
+
+          <h3>Atendimento Premium</h3>
+
+          <p>
+            Motoristas uniformizados e suporte completo para uma experiência impecável.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FROTA -->
+
+  <section class="fleet">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>Clássicos de Casamento</h2>
+
+        <p>
+          Modelos icônicos escolhidos especialmente para cerimônias sofisticadas.
+        </p>
+
+      </div>
+
+      <div class="cars-grid">
+
+        <div class="car-card">
+
+          <img
+            src="https://images.unsplash.com/photo-1626668893632-6f3a4466d22f?auto=format&fit=crop&w=1200&q=80"
+            alt="Rolls Royce branco clássico"
+          >
+
+          <div class="car-content">
+
+            <h3>Rolls-Royce Branco Vintage</h3>
+
+            <p>
+              Luxuoso, elegante e perfeito para casamentos clássicos e sofisticados.
+            </p>
+
+            <div class="price">
+              R$ 2.890
+            </div>
+
+            <a href="#" class="btn">
+              Ver Disponibilidade
+            </a>
+
+          </div>
+
+        </div>
+
+        <div class="car-card">
+
+          <img
+            src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
+            alt="Fusca branco casamento"
+          >
+
+          <div class="car-content">
+
+            <h3>Fusca Branco Clássico</h3>
+
+            <p>
+              Charmoso e romântico, ideal para cerimônias delicadas e fotos memoráveis.
+            </p>
+
+            <div class="price">
+              R$ 1.790
+            </div>
+
+            <a href="#" class="btn">
+              Quero Esse
+            </a>
+
+          </div>
+
+        </div>
+
+        <div class="car-card">
+
+          <img
+            src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1200&q=80"
+            alt="Mercedes vintage elegante"
+          >
+
+          <div class="car-content">
+
+            <h3>Mercedes-Benz Vintage</h3>
+
+            <p>
+              Sofisticação clássica europeia para entradas elegantes e inesquecíveis.
+            </p>
+
+            <div class="price">
+              R$ 3.290
+            </div>
+
+            <a href="#" class="btn">
+              Reservar Agora
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- DEPOIMENTO -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="testimonial">
+
+        <p>
+          “O carro deixou nosso casamento ainda mais elegante.
+          As fotos ficaram incríveis e a experiência foi impecável do início ao fim.”
+        </p>
+
+        <h4>
+          — Isabella & Henrique • Casamento em Gramado
+        </h4>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+      © 2026 Maison Classic Wedding Cars — Todos os direitos reservados.
+    </p>
+
+  </footer>
+
+</body>
+</html>
+
